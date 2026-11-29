@@ -11,7 +11,7 @@ handling.**
 C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge)
 ![Keil](https://img.shields.io/badge/IDE-Keil%20µVision-5C3D99?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Project-Embedded%20Systems-16865B?style=for-the-badge)
-:::
+
 
 ------------------------------------------------------------------------
 ## 📑 Table of Contents
