@@ -19,7 +19,7 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 1. [Project at a glance](#-project-at-a-glance)
 2. [Key features](#-key-features)
 3. [Hardware connection diagram](#-hardware-connection-diagram)
-   - [Verified GPIO pin map](#verified-gpio-pin-map)
+   - [GPIO pin map](#-gpio-pin-map)
 4. [System architecture](#-system-architecture)
 5. [System workflow](#-system-workflow)
 6. [IR remote command mapping](#-ir-remote-command-mapping)
@@ -28,7 +28,7 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 9. [Software requirements](#-software-requirements)
 10. [Source-code organization](#-source-code-organization)
 11. [Build and flash](#-build-and-flash)
-12. [Implementation notes and safety](#-implementation-notes-and-safety)
+12. [Future Enhancements](#-Future-Enhancements)
 13. [Project summary](#-project-summary)
 
 ---
