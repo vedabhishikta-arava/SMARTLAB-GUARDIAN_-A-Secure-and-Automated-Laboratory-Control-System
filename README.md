@@ -17,19 +17,20 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 ## 📑 Table of Contents
 
 1. [Project at a glance](#-project-at-a-glance)
-2. [Key features](#-key-features)
-3. [Hardware connection diagram](#-hardware-connection-diagram)
+2. [Project Objectives](#-project-objectives)
+3. [Key features](#-key-features)
+4. [Hardware connection diagram](#-hardware-connection-diagram)
    - [GPIO pin map](#-gpio-pin-map)
-4. [System architecture](#-system-architecture)
-5. [System workflow](#-system-workflow)
-6. [IR remote command mapping](#-ir-remote-command-mapping)
-7. [External interrupt mapping](#-external-interrupt-mapping)
-8. [Hardware requirements](#-hardware-requirements)
-9. [Software requirements](#-software-requirements)
-10. [Source-code organization](#-source-code-organization)
-11. [Build and flash](#-build-and-flash)
-12. [Future Enhancements](#-Future-Enhancements)
-13. [Project summary](#-project-summary)
+5. [System architecture](#-system-architecture)
+6. [System workflow](#-system-workflow)
+7. [IR remote command mapping](#-ir-remote-command-mapping)
+8. [External interrupt mapping](#-external-interrupt-mapping)
+9. [Hardware requirements](#-hardware-requirements)
+10. [Software requirements](#-software-requirements)
+11. [Source-code organization](#-source-code-organization)
+12. [Build and flash](#-build-and-flash)
+13. [Future Enhancements](#-Future-Enhancements)
+14. [Project summary](#-project-summary)
 
 ---
 ## ✨ Project at a glance
@@ -44,6 +45,18 @@ laboratory is within its configured operating period. During permitted
 hours, an IR TV remote can control two output indicators. An emergency
 switch invokes the emergency handling routine, while a separate switch
 opens the menu for RTC and laboratory-time editing.
+
+
+## 🎯 Project Objectives
+
+- Develop a secure laboratory access system using keypad-based password authentication.
+- Implement independent control of two electrical devices through an LPC2148 ARM7 microcontroller.
+- Integrate IR remote control using RC5 protocol for wireless device operation.
+- Utilize the Real-Time Clock (RTC) to monitor laboratory timings and restrict device operation based on configured time boundaries.
+- Implement external interrupts for menu operations and emergency handling.
+- Provide real-time feedback through an LCD by displaying date, time, access messages and device status.
+- Incorporate a buzzer for emergency alerts and warning indications.
+- Develop a modular Embedded C application using GPIO, timers, interrupts and peripheral interfacing.
 
 ## 🧩 Key features
 
