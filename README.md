@@ -1,7 +1,6 @@
-::: {align="center"}
-# 🔐 SmartLab Guardian
 
-### Secure and Automated Laboratory Control System
+# 🔐 SmartLab Guardian-Secure and Automated Laboratory Control System
+
 
 **An ARM7 Embedded C project for secure laboratory access, scheduled
 equipment control, IR-based operation and interrupt-driven emergency
@@ -15,7 +14,24 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 :::
 
 ------------------------------------------------------------------------
+## 📑 Table of Contents
 
+1. [Project at a glance](#-project-at-a-glance)
+2. [Key features](#-key-features)
+3. [Hardware connection diagram](#-hardware-connection-diagram)
+   - [Verified GPIO pin map](#verified-gpio-pin-map)
+4. [System architecture](#-system-architecture)
+5. [System workflow](#-system-workflow)
+6. [IR remote command mapping](#-ir-remote-command-mapping)
+7. [External interrupt mapping](#-external-interrupt-mapping)
+8. [Hardware requirements](#-hardware-requirements)
+9. [Software requirements](#-software-requirements)
+10. [Source-code organization](#-source-code-organization)
+11. [Build and flash](#-build-and-flash)
+12. [Implementation notes and safety](#-implementation-notes-and-safety)
+13. [Project summary](#-project-summary)
+
+---
 ## ✨ Project at a glance
 
 SmartLab Guardian is built around the **LPC2148 ARM7 microcontroller**.
@@ -31,85 +47,55 @@ opens the menu for RTC and laboratory-time editing.
 
 ## 🧩 Key features
 
-  -----------------------------------------------------------------------
-  Feature                             What it does
-  ----------------------------------- -----------------------------------
-  🔑 Keypad authentication            Accepts a numeric password; entered
+  
+  🔑 Keypad authentication :           Accepts a numeric password; entered
                                       digits are masked on the LCD
 
-  🕒 RTC scheduling                   Checks the current time against
+  🕒 RTC scheduling   :                Checks the current time against
                                       configured laboratory start/end
                                       hours
 
-  📺 IR remote control                Receives RC5 remote commands
+  📺 IR remote control    :            Receives RC5 remote commands
                                       through the TSOP1738 receiver
 
-  💡 Two output channels              Controls Device 1 and Device 2
+  💡 Two output channels    :          Controls Device 1 and Device 2
                                       indicators independently
 
-  🚨 Emergency interrupt              Switches both controlled outputs
+  🚨 Emergency interrupt    :          Switches both controlled outputs
                                       OFF and activates the buzzer
                                       warning
 
-  ⚙️ RTC/menu interrupt               Opens the menu to edit RTC and
+  ⚙️ RTC/menu interrupt      :         Opens the menu to edit RTC and
                                       laboratory timings
-
-  🖥️ LCD feedback                     Displays time, date, weekday,
-                                      access messages and device status
-  -----------------------------------------------------------------------
+                                      
+  🖥️ LCD feedback : Displays time, date, weekday, access messages and device status
+ 
 
 ------------------------------------------------------------------------
 
 ## 🔌 Hardware connection diagram
 
 The diagram below is based on the pin assignments in the project
-source/header files. The TSOP1738 signal pin is intentionally labelled
-by the project's `RXD_PIN` configuration rather than guessing a GPIO
-number.
+source/header files. 
 
 ![SmartLab Guardian hardware
 connections](assets/smartlab-hardware-connections.png)
 
-### Verified GPIO pin map
+### GPIO pin map
 
-  -----------------------------------------------------------------------
-  Peripheral / signal     LPC2148 connection      Source definition
-  ----------------------- ----------------------- -----------------------
-  LCD D0--D7              P0.8--P0.15             `LCD_DATA = 8`
-
-  LCD RS                  P0.16                   `LCD_RS = 16`
-
-  LCD EN                  P0.17                   `LCD_EN = 17`
-
-  LCD RW                  P0.18                   `LCD_RW = 18`
-
-  Keypad rows R0--R3      P1.16--P1.19            `ROW0`--`ROW3`
-
-  Keypad columns C0--C3   P1.20--P1.23            `COL0`--`COL3`
-
-  Device 1 / LED1         P0.5                    `D1_LED = 5`
-
-  Device 2 / LED2         P0.6                    `D2_LED = 6`
-
-  Buzzer                  P0.25                   `BUZZ = 25` used with
-                                                  `IOSET0` / `IOCLR0`
-
-  RTC/menu switch         P0.1 / EINT0            `EINT0_PIN_0_1`
-
-  Emergency switch        P0.3 / EINT1            `EINT1_PIN_0_3`
-
-  TSOP1738 signal         GPIO input selected by  TSOP/RC5 configuration
-                          `RXD_PIN`               
-  -----------------------------------------------------------------------
-
-**RTC note:** The LPC2148 has an on-chip RTC peripheral. The RTC
-time/date registers are accessed by software; it is not shown as a
-separate external GPIO device in the pin map.
-
-> **Pin-map clarification:** The LED and buzzer pins above are
-> interpreted from the actual port-0 register accesses in `main.c`
-> (`IODIR0`, `IOSET0`, `IOCLR0`) together with the bit definitions. This
-> means the buzzer bit 25 is **P0.25** in this implementation.
+| Peripheral / signal | LPC2148 connection | Source definition |
+|---|---|---|
+| LCD D0–D7 | P0.8–P0.15 | `LCD_DATA = 8` |
+| LCD RS | P0.16 | `LCD_RS = 16` |
+| LCD EN | P0.17 | `LCD_EN = 17` |
+| LCD RW | P0.18 | `LCD_RW = 18` |
+| Keypad rows R0–R3 | P1.16–P1.19 | `ROW0` – `ROW3` |
+| Keypad columns C0–C3 | P1.20–P1.23 | `COL0` – `COL3` |
+| Device 1 / LED1 | P0.5 | `D1_LED = 5` |
+| Device 2 / LED2 | P0.6 | `D2_LED = 6` |
+| Buzzer | P0.25 | `BUZZ = 25` |
+| RTC/menu switch | P0.1 / EINT0 | `EINT0_PIN_0_1` |
+| Emergency switch | P0.3 / EINT1 | `EINT1_PIN_0_3` |
 
 ------------------------------------------------------------------------
 
@@ -164,27 +150,23 @@ flowchart TD
 
 The main application uses the decoded RC5 command value as follows:
 
-    RC5 command Action
-  ------------- --------------
-            `1` Device 1 ON
-            `2` Device 1 OFF
-            `3` Device 2 ON
-            `4` Device 2 OFF
+The main application uses the decoded RC5 command value as follows:
+
+| RC5 command | Action |
+|---|---|
+| `1` | Device 1 ON |
+| `2` | Device 1 OFF |
+| `3` | Device 2 ON |
+| `4` | Device 2 OFF |
+
 
 ## ⚡ External interrupt mapping
 
-  -----------------------------------------------------------------------
-  Interrupt               LPC2148 pin             Application role
-  ----------------------- ----------------------- -----------------------
-  EINT0                   P0.1                    Opens the menu for RTC
-                                                  and laboratory timing
-                                                  edits
+| Interrupt | LPC2148 pin | Application role |
+|---|---|---|
+| EINT0 | P0.1 | Opens the menu for RTC and laboratory timing edits |
+| EINT1 | P0.3 | Emergency handling: turns both controlled outputs OFF and activates the buzzer |
 
-  EINT1                   P0.3                    Emergency handling:
-                                                  turns both controlled
-                                                  outputs OFF and
-                                                  activates the buzzer
-                                                  warning
   -----------------------------------------------------------------------
 
 The ISR routines set flags. The main application checks those flags and
@@ -217,50 +199,22 @@ performs the corresponding menu or emergency operation.
 The following modules were used during project development. Keep the
 names in this table aligned with the filenames in your repository.
 
-  -----------------------------------------------------------------------
-  File / module                       Responsibility
-  ----------------------------------- -----------------------------------
-  `main.c`                            Initialization, authentication
-                                      flow, time check, IR command
-                                      handling and main loop
-
-  `lcd.c`, `lcd.h`                    LCD initialization and
-                                      character/string/numeric display
-                                      routines
-
-  `lcd_defines.h`                     LCD command and pin definitions
-
-  `kpm.c`, `kpm.h`                    Keypad initialization, row/column
-                                      scanning and numeric input
-
-  `kpm_defines.h`                     Keypad row and column pin
-                                      definitions
-
-  `password.c`, `password.h`          Password entry through keypad
-
-  `password_test.c`                   Password comparison / validation
-                                      test logic, if included
-
-  `rtc.c`, `rtc.h`                    RTC initialization, read, set and
-                                      display functions
-
-  `rtc_defines.h`                     RTC control and prescaler
-                                      definitions
-
-  `time_edit.c`, `time_edit.h`        RTC editing, lab start/end time
-                                      editing and time-boundary check
-
-  `interrupts0and1.c`,                EINT0/EINT1 setup and interrupt
-  `interrupts0and1.h`                 service routines
-
-  `delay.c`, `delay.h`                Software delay routines
-
-  `tsop` / RC5 files                  IR receiver input and RC5 frame
-                                      decoding
-
-  `defines.h`, `types.h`              Register bit-manipulation macros
-                                      and common data types
-  -----------------------------------------------------------------------
+| File / module | Responsibility |
+|---|---|
+| `main.c` | Initialization, authentication flow, time check, IR command handling and main loop |
+| `lcd.c`, `lcd.h` | LCD initialization and character/string/numeric display routines |
+| `lcd_defines.h` | LCD command and pin definitions |
+| `kpm.c`, `kpm.h` | Keypad initialization, row/column scanning and numeric input |
+| `kpm_defines.h` | Keypad row and column pin definitions |
+| `password.c`, `password.h` | Password entry through keypad |
+| `password_test.c` | Password comparison / validation test logic, if included |
+| `rtc.c`, `rtc.h` | RTC initialization, read, set and display functions |
+| `rtc_defines.h` | RTC control and prescaler definitions |
+| `time_edit.c`, `time_edit.h` | RTC editing, lab start/end time editing and time-boundary check |
+| `interrupts0and1.c`, `interrupts0and1.h` | EINT0/EINT1 setup and interrupt service routines |
+| `delay.c`, `delay.h` | Software delay routines |
+| `defines.h`, `types.h` | Register bit-manipulation macros and common data types |
+| `tsop.c` | IR receiver input and RC5 frame decoding |
 
 ------------------------------------------------------------------------
 
@@ -284,26 +238,17 @@ names in this table aligned with the filenames in your repository.
     -   EINT0 menu operation
     -   EINT1 emergency operation and buzzer
 
-## ⚠️ Implementation notes and safety
+------------------------------------------------------------------------
+## 🚀 Future Enhancements
 
--   The password test code shared during development compares against
-    the demonstration string `1234`. Replace this with a suitable
-    credential-management approach before any real deployment.
--   The current `time_boundary_check()` implementation compares
-    **hours** (`HOUR`) against the configured start and end hours; it
-    does not perform minute-level boundary checking.
--   The LEDs in this project represent Device 1 and Device 2. **Never
-    connect mains-powered laboratory equipment directly to LPC2148 GPIO
-    pins.** Real loads require appropriately rated, isolated
-    driver/relay circuitry, protection and qualified electrical design.
--   Verify the TSOP1738 signal pin against the actual `RXD_PIN`
-    definition in the RC5/TSOP source before wiring.
--   Verify supply voltage, logic levels, pin multiplexing, switch
-    polarity and common ground against the actual development board and
-    module datasheets.
--   Emergency behavior must be tested and validated independently before
-    any real-world use. This is an educational embedded project, not a
-    certified safety controller.
+- Add RFID-based authentication for an additional layer of access control.
+- Integrate GSM or Wi-Fi communication for remote monitoring and notifications.
+- Maintain access logs with date and time details for tracking laboratory entry.
+- Introduce multiple user passwords with different access permissions.
+- Add battery backup to maintain RTC operation during power interruptions.
+- Develop a PC-based monitoring interface to view laboratory status and control connected devices.
+- Incorporate sensor-based monitoring for laboratory safety and environmental conditions.
+
 
 ------------------------------------------------------------------------
 
@@ -314,6 +259,6 @@ interfacing, keypad scanning, LCD control, RTC programming, IR/RC5
 decoding, software timing and external interrupts** on the LPC2148 ARM7
 microcontroller.
 
-::: {align="center"}
+---
 **Built with Embedded C · LPC2148 ARM7 · Keil µVision**
-:::
+---
