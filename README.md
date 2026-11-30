@@ -19,8 +19,8 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 1. [Project at a glance](#-project-at-a-glance)
 2. [Project Objectives](#-project-objectives)
 3. [Key features](#-key-features)
-4. [Hardware connection diagram](#-hardware-connection-diagram)
-   - [GPIO pin map](#-gpio-pin-map)
+4. [Block Diagram](#-block-diagram)
+   - [Pin Configuration](#-pin-configuration)
 5. [Working Priniciple](#-working-principle)
 6. [System workflow](#-system-workflow)
 7. [IR remote command mapping](#-ir-remote-command-mapping)
@@ -86,16 +86,14 @@ opens the menu for RTC and laboratory-time editing.
 
 ------------------------------------------------------------------------
 
-## 🔌 Hardware connection diagram
+## 🔌 Block Diagram
 
-The diagram below is based on the pin assignments in the project
-source/header files. 
 
 ![SmartLab Guardian hardware
 connections](assets/smartlab-hardware-connections.png)
 
-### GPIO pin map
-
+### Pin Configuration
+The table below shows the pin configuration used in the project.
 | Peripheral / signal | LPC2148 connection | Source definition |
 |---|---|---|
 | LCD D0–D7 | P0.8–P0.15 | `LCD_DATA = 8` |
@@ -153,18 +151,7 @@ The system continues checking the RTC time until the configured laboratory opera
 
 During permitted laboratory hours, the user can control two output devices using a compatible TV remote.
 
-The TSOP1738 infrared receiver receives the transmitted signal and provides the demodulated signal to the LPC2148. The IR/RC5 decoding routine identifies the transmitted command.
-
-The decoded command is mapped to the following operations:
-
-| RC5 Command | Operation |
-|:---:|---|
-| 1 | Device 1 ON |
-| 2 | Device 1 OFF |
-| 3 | Device 2 ON |
-| 4 | Device 2 OFF |
-
-The two output indicators are controlled independently, and their status is reflected on the LCD.
+The TSOP1738 infrared receiver receives the transmitted signal and provides the demodulated signal to the LPC2148. The IR/RC5 decoding routine identifies the transmitted command.The two output indicators are controlled independently, and their status is reflected on the LCD.
 
 #### RC5 Protocol and Manchester Coding
 
@@ -247,8 +234,6 @@ flowchart TD
 ```
 
 ## 🎮 IR remote command mapping
-
-The main application uses the decoded RC5 command value as follows:
 
 The main application uses the decoded RC5 command value as follows:
 
