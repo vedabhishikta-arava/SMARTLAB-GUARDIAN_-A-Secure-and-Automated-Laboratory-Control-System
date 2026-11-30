@@ -21,12 +21,12 @@ C](https://img.shields.io/badge/Language-Embedded%20C-0B7285?style=for-the-badge
 3. [Key features](#-key-features)
 4. [Block Diagram](#-block-diagram)
    - [Pin Configuration](#-pin-configuration)
-5. [Working Priniciple](#-working-principle)
-6. [System workflow](#-system-workflow)
-7. [IR remote command mapping](#-ir-remote-command-mapping)
-8. [External interrupt mapping](#-external-interrupt-mapping)
-9. [Hardware requirements](#-hardware-requirements)
-10. [Software requirements](#-software-requirements)
+5. [Hardware requirements](#-hardware-requirements)
+6. [Software requirements](#-software-requirements)
+7. [Working Priniciple](#-working-principle)
+8. [Project workflow](#-project-workflow)
+9. [IR remote command mapping](#-ir-remote-command-mapping)
+10. [External interrupt mapping](#-external-interrupt-mapping)
 11. [Source-code organization](#-source-code-organization)
 12. [Build and flash](#-build-and-flash)
 13. [Future Enhancements](#-Future-Enhancements)
@@ -108,6 +108,26 @@ The table below shows the pin configuration used in the project.
 | RTC/menu switch | P0.1 / EINT0 | `EINT0_PIN_0_1` |
 | Emergency switch | P0.3 / EINT1 | `EINT1_PIN_0_3` |
 
+------------------------------------------------------------------------
+## 🧰 Hardware requirements
+
+-   LPC2148 ARM7 development board
+-   16×2 LCD
+-   4×4 matrix keypad
+-   RTC (on-chip LPC2148 peripheral)
+-   TSOP1738 IR receiver
+-   Compatible TV remote
+-   Two LEDs with suitable current-limiting resistors (used as device
+    indicators)
+-   Buzzer
+-   Two switches for EINT0 and EINT1
+-   Suitable regulated power supply and common ground
+
+## 💻 Software requirements
+
+-   Embedded C
+-   Keil µVision
+-   Flash Magic (for programming the target board)
 ------------------------------------------------------------------------
 
 ## ⚙️ Working Principle
@@ -210,7 +230,7 @@ This allows the system to respond to remote-control commands, RTC and laboratory
 
 Thus, SmartLab Guardian integrates access authentication, time-based laboratory control, infrared communication and interrupt-driven emergency handling into a single embedded system.
 
-## 🔄 System workflow
+## 🔄 Project workflow
 
 ``` mermaid
 flowchart TD
@@ -258,26 +278,6 @@ The ISR routines set flags. The main application checks those flags and
 performs the corresponding menu or emergency operation.
 
 ------------------------------------------------------------------------
-
-## 🧰 Hardware requirements
-
--   LPC2148 ARM7 development board
--   16×2 LCD
--   4×4 matrix keypad
--   RTC (on-chip LPC2148 peripheral)
--   TSOP1738 IR receiver
--   Compatible TV remote
--   Two LEDs with suitable current-limiting resistors (used as device
-    indicators)
--   Buzzer
--   Two switches for EINT0 and EINT1
--   Suitable regulated power supply and common ground
-
-## 💻 Software requirements
-
--   Embedded C
--   Keil µVision
--   Flash Magic (for programming the target board)
 
 ## 🗂️ Source-code organization
 
